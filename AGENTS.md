@@ -16,6 +16,9 @@ Shared rules for every techazm repo (working with Ahmed, Git, secrets, platform)
 - Releases: `.\deploy.ps1` bumps the patch version in `doorbell_intercom/config.yaml` on a release branch and
   opens an auto-merging PR. HA offers the update from that version.
 - `server/node_modules` is git-ignored; run `npm ci` in `doorbell_intercom/server` after pulling.
+- CI is this repo's own (`.github/workflows/`), not thin callers of techazm/support-tools: a public repo can't call
+  a private repo's workflows or actions. A recorded exception (support-tools `docs/CHECKS.md`, "Things to know when
+  switching"); keep the job ids `ci-ok` and `pr-title`, which the `protect-main` ruleset requires.
 
 ## Check before done
 
